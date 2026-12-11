@@ -75,18 +75,17 @@ productcamp2026/
 
 | Seção | Descrição |
 |-------|-----------|
-| **Nav** | Fixo, transparente no topo. Links: FAQ, Speakers, Patrocine + CTA "Garantir ingresso" |
-| **Hero** | Mote: User. Builder. Thinker. Leader. com imagem de fundo |
-| **Stats** | +80 palestrantes, 6 palcos, +3.000 participantes, 2 dias — contador animado |
-| **About** | 4 pilares (User/Builder/Thinker/Leader) em grid responsivo |
-| **Trilhas** | 🆕 **Novo layout:** as 4 trilhas empilhadas e todas visíveis; cada uma é nome + descrição + fileira horizontal de cards |
-| **Coordenação geral** | Dobra dedicada à Priscila Lugão, em layout horizontal (foto ao lado do texto) |
-| **Speakers** | Grid 5 colunas — foto, empresa, nome e cargo |
-| **Local** | 2 colunas: texto + mosaico de fotos |
-| **Ingressos** | 2 cards (Passaporte e VIP) com preços |
-| **Hotéis** | 3 cards com descontos especiais |
-| **FAQ** | Acordeão com perguntas frequentes |
-| **Footer** | Logo, redes, links legais |
+| **Faixa do topo** | Temporária (fotos do PCamp 26). Para desligar, apague o bloco `<a class="topbar">` — a altura do menu volta a 0 sozinha |
+| **Nav** | Fixo. Links: Ingressos, Fotos 2026, Patrocine, FAQ + CTA "Garantir ingresso" |
+| **Hero** | Pré-venda 2027: selo, título, datas, CTAs (Sympla e Alboom) e foto ao lado |
+| **Stats** | 12ª edição, +3.000 pessoas, 6 palcos, 2 dias — contador animado |
+| **Fotos** (`#fotos`) | Galeria do PCamp 26 (6 fotos) + botão para o Alboom |
+| **Ingressos** (`#ingressos`) | Cards Passaporte e VIP em pré-venda + faixa de transferência/compra em grupo |
+| **Patrocine** (`#patrocine`) | Chamada para as cotas 2027 + logos de quem esteve em 2026 |
+| **FAQ** (`#faq`) | Acordeão com 4 perguntas |
+| **Footer** | Logo, redes, links legais (Regulamento, Privacidade e Código de Conduta de 2027) |
+
+> As seções de 2026 (conceito, keynotes, trilhas, agenda, local, hospedagem) saíram da home. O estado anterior está na tag `pcamp26-home-completa`.
 
 ---
 
@@ -253,8 +252,22 @@ Não é preciso mexer em altura nem em nenhum CSS — as duas grades são `auto-
 
 2. Suba a foto em `.webp` na raiz do repositório
 
-### Atualizar preço / lote de ingresso
-Procure no `index.html` por `R$ 1.649` (Passaporte) ou `R$ 2.149` (VIP) e substitua pelo novo valor.
+### Atualizar preço de ingresso
+Procure no `index.html` por `R$ 899` (Passaporte) e `R$ 1.399` (VIP), e atualize também o JSON-LD `#pcamp-event-jsonld` (`offers`), a meta description, o `llms.txt` e o `lastmod` do `sitemap.xml`.
+
+### Encerrar a pré-venda (01/01/2027)
+No dia 01/01/2027, a venda para **pessoa física** passa a "Pré-venda encerrada" e a **pessoa jurídica** é direcionada para `https://www.productcamp.com.br/para-empresas/`. No `index.html`:
+
+1. **Cards de ingresso** (`#ingressos`): troque os botões "Garantir Passaporte" e "Garantir VIP" por `<span class="btn-primary btn-block btn-esgotado">Pré-venda encerrada</span>` (mesmo formato do botão esgotado) e remova o selo "Vagas limitadas". Ajuste a etiqueta "pré-venda" do preço, ou remova o preço.
+2. **Pessoa jurídica**: na faixa abaixo dos cards, deixe só o link para `/para-empresas/` ("Empresas: compre pela página para empresas →"), com a mesma URL acima.
+3. **Hero**: o selo "Pré-venda aberta" vira "Pré-venda encerrada"; reescreva o título e o texto (sem "a pré-venda é agora" e sem "vale só até 31/12") e troque o botão "Garantir na pré-venda" por um link para `#ingressos` ou para a lista de espera, se houver. O CTA "Garantir ingresso" do menu segue a mesma decisão.
+4. **Seção de ingressos**: o sobretítulo "Pré-venda · 09/12 a 31/12 · PF e PJ" e o título ("menor preço") deixam de valer.
+5. **FAQ**: a primeira pergunta ("Até quando vale o preço de pré-venda?") precisa de resposta nova ou sai.
+6. **SEO**: `<title>`, meta description, Open Graph e Twitter (todos citam a pré-venda e os preços); no JSON-LD, `offers` com `availability` = `https://schema.org/SoldOut` (o `priceValidUntil` 2026-12-31 já terá vencido).
+7. **`llms.txt`** e **`sitemap.xml`** (`lastmod` da home).
+8. **Faixa do topo** de fotos: se ainda estiver no ar, siga a decisão da data (ela sai em meados de janeiro).
+
+Como o Pages publica a `main`, faça o deploy no dia 01/01 (ou deixe o PR pronto). A página `para-empresas` não tem desconto na pré-venda.
 
 ---
 
