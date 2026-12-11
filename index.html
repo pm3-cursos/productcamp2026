@@ -35,18 +35,18 @@ window.dataLayer = window.dataLayer || [];
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Product Camp">
 <meta property="og:locale" content="pt_BR">
-<meta property="og:title" content="Product Camp 2027 | Pré-venda aberta · 07 e 08 de dezembro, São Paulo">
+<meta property="og:title" content="Product Camp 2027 | Pré-venda · 07 e 08/12, São Paulo">
 <meta property="og:description" content="O maior evento de produto da América Latina volta em 07 e 08 de dezembro de 2027, no Frei Caneca. Pré-venda até 31/12: Passaporte R$ 899 e VIP R$ 1.399.">
-<meta property="og:image" content="https://www.productcamp.com.br/assets/img/pcamp26/og-pcamp27.jpg">
+<meta property="og:image" content="https://www.productcamp.com.br/assets/img/og-pcamp27.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Três pessoas de braços abertos no palco principal lotado do Product Camp 2026. Em 2027, o evento volta em 07 e 08 de dezembro, em São Paulo.">
 <meta property="og:url" content="https://www.productcamp.com.br/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Product Camp 2027 | Pré-venda aberta · 07 e 08 de dezembro, São Paulo">
+<meta name="twitter:title" content="Product Camp 2027 | Pré-venda · 07 e 08/12, São Paulo">
 <meta name="twitter:description" content="O maior evento de produto da América Latina volta em 07 e 08 de dezembro de 2027, no Frei Caneca. Pré-venda até 31/12: Passaporte R$ 899 e VIP R$ 1.399.">
-<meta name="twitter:image" content="https://www.productcamp.com.br/assets/img/pcamp26/og-pcamp27.jpg">
-<title>Product Camp 2027 | Pré-venda aberta · 07 e 08 de dezembro, São Paulo</title>
+<meta name="twitter:image" content="https://www.productcamp.com.br/assets/img/og-pcamp27.jpg">
+<title>Product Camp 2027 | Pré-venda · 07 e 08/12, São Paulo</title>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
@@ -56,11 +56,11 @@ window.dataLayer = window.dataLayer || [];
   "@type": "Event",
   "name": "Product Camp 2027",
   "description": "O maior evento de produto da América Latina. Conferência para profissionais de Produto, IA, liderança, marketing e tecnologia.",
-  "startDate": "2027-12-07",
-  "endDate": "2027-12-08",
+  "startDate": "2027-12-07T09:00:00-03:00",
+  "endDate": "2027-12-08T18:00:00-03:00",
   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
   "eventStatus": "https://schema.org/EventScheduled",
-  "image": "https://www.productcamp.com.br/assets/img/pcamp26/og-pcamp27.jpg",
+  "image": "https://www.productcamp.com.br/assets/img/og-pcamp27.jpg",
   "url": "https://www.productcamp.com.br/",
   "location": {
     "@type": "Place",
@@ -164,25 +164,32 @@ window.dataLayer = window.dataLayer || [];
   /* Altura do nav fixo: o hero e as âncoras descontam esse valor. Fica aqui,
      e não no bloco de tokens do :root, porque é layout desta página — o
      bloco de tokens é copiado valor a valor para as outras. */
-  /* --topbar-h vale 0 sem a faixa do topo. Com um .topbar no HTML (:has), a
-     altura sobe sozinha por breakpoint, então desligar a faixa é só apagar o
+  /* --topbar-h vale 0 sem a faixa do topo. Com um .topbar no HTML (:has), os
+     valores abaixo são a estimativa inicial (evitam salto antes do JS); o script
+     do fim da página mede a faixa de verdade e corrige --topbar-h quando o texto
+     quebra diferente (zoom, fonte de fallback). Desligar a faixa é só apagar o
      bloco <a class="topbar"> do HTML. */
   :root {
     --topbar-h: 0px;
     --header-h: calc(64px + var(--topbar-h));
   }
-  :root:has(.topbar) { --topbar-h: 44px; }
-  @media (max-width: 900px) { :root:has(.topbar) { --topbar-h: 56px; } }
-  @media (max-width: 560px) { :root:has(.topbar) { --topbar-h: 68px; } }
-  @media (max-width: 370px) { :root:has(.topbar) { --topbar-h: 80px; } }
+  :root:has(.topbar) { --topbar-h: 40px; }
+  @media (max-width: 900px) { :root:has(.topbar) { --topbar-h: 58px; } }
+  @media (max-width: 560px) { :root:has(.topbar) { --topbar-h: 40px; } }
+  @media (max-width: 360px) { :root:has(.topbar) { --topbar-h: 58px; } }
 
   #fotos, #ingressos, #patrocine, #faq { scroll-margin-top: var(--header-h); }
 
+  /* ── HEADER FIXO (faixa do topo + nav) ── */
+  .site-header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+  }
+
   /* ── NAV ── */
   nav {
-    position: fixed;
-    top: var(--topbar-h); left: 0; right: 0;
-    z-index: 100;
+    position: relative;
     background: rgba(43,30,57,0.0);
     backdrop-filter: blur(0px);
     border-bottom: 1px solid transparent;
@@ -206,8 +213,6 @@ window.dataLayer = window.dataLayer || [];
   }
 
   .nav-logo { display: flex; align-items: center; }
-
-  .nav-logo-text { display: none; }
 
   .nav-links {
     display: flex;
@@ -317,79 +322,6 @@ window.dataLayer = window.dataLayer || [];
     display: inline-block;
   }
 
-  /* Em tela estreita o texto completo quebra a pílula em duas linhas.
-     Troca pela versão curta. display:none tira do fluxo E da árvore de
-     acessibilidade, então o leitor de tela lê só a versão visível — não
-     as duas. */
-  .eyebrow-short { display: none; }
-
-  @media (max-width: 560px) {
-    .eyebrow-full { display: none; }
-    .eyebrow-short { display: inline; }
-  }
-
-  /* ── COUNTDOWN DE VIRADA DE LOTE ──
-     Marcação preenchida por assets/js/pcamp-countdown-lotes.js, que localiza
-     os containers pelo atributo data-pcamp-countdown.
-     A fonte vem por herança do body (Inter Tight) — não sobrescrever.
-     Acento em CIANO, não rosa: o countdown informa, não é ação. O rosa fica
-     reservado ao CTA da dobra, que é o que deve puxar o clique.
-     :not([hidden]) é obrigatório: sem ele, o display:flex venceria o
-     display:none que o atributo hidden aplica, e o bloco vazio apareceria. */
-  [data-pcamp-countdown]:not([hidden]) {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    gap: 16px;
-    background: var(--cyan-muted);
-    border: 1px solid rgba(24,206,244,0.3);
-    border-radius: 8px;
-    padding: 16px 24px;
-    margin-top: 24px;
-    color: var(--white);
-  }
-
-  .pcc-label {
-    font-size: 17px;
-    font-weight: 500;
-    color: var(--cyan);
-  }
-
-  .pcc-units { display: flex; gap: 8px; }
-
-  .pcc-unit {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    min-width: 46px;
-  }
-
-  .pcc-value {
-    font-size: 22px;
-    font-weight: 700;
-    line-height: 1;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .pcc-unit-label {
-    font-size: 10px;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--cyan);
-    margin-top: 4px;
-  }
-
-  @media (max-width: 480px) {
-    [data-pcamp-countdown]:not([hidden]) {
-      flex-direction: column;
-      gap: 8px;
-      padding: 16px 16px;
-    }
-    .pcc-unit { min-width: 40px; }
-    .pcc-value { font-size: 18px; }
-  }
-
   .hero-title {
     font-family: var(--font-display);
     font-size: clamp(36px, 5vw, 60px);
@@ -490,10 +422,6 @@ window.dataLayer = window.dataLayer || [];
     border-color: rgba(255,255,255,0.2);
     background: var(--white-10);
   }
-
-  .hero-visual { display: none; }
-  .hero-image-wrap { display: none; }
-  .hero-image-glow { display: none; }
 
   /* ── STATS BAR ── */
   .stats-bar {
@@ -613,1352 +541,6 @@ window.dataLayer = window.dataLayer || [];
     max-width: 560px;
   }
 
-  /* ── ABOUT ── */
-  /* ── ABOUT ── */
-  .about {
-    position: relative;
-    background: var(--navy);
-    overflow: hidden;
-  }
-
-  .about-bg {
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-  }
-
-  .about-bg img {
-    width: 100%; height: 100%;
-    object-fit: cover;
-    object-position: right top;
-    display: block;
-    opacity: 0.6;
-  }
-
-  .about > .container {
-    position: relative;
-    z-index: 1;
-  }
-
-  .about-header {
-    max-width: 720px;
-    margin-bottom: 56px;
-  }
-
-  .about-title {
-    font-size: clamp(32px, 4.5vw, 52px) !important;
-    margin-bottom: 24px !important;
-  }
-
-  .about-intro {
-    font-size: 17px;
-    color: var(--white-70);
-    line-height: 1.65;
-  }
-
-  /* 4 colunas lado a lado */
-  .pillars-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 16px;
-    margin-bottom: 48px;
-  }
-
-  .pillar-card {
-    background: rgba(50,31,71,0.55);
-    backdrop-filter: blur(8px);
-    border: 1px solid rgba(223,12,120,0.2);
-    border-radius: 16px;
-    padding: 32px 32px;
-    transition: transform 0.3s ease, border-color 0.3s, background 0.3s;
-    cursor: default;
-  }
-
-  .pillar-card:hover {
-    transform: scale(1.04);
-    border-color: rgba(223,12,120,0.55);
-    background: rgba(60,35,85,0.75);
-  }
-
-  .pillar-label {
-    font-family: var(--font-display);
-    font-size: 36px;
-    font-weight: 600;
-    color: var(--pink);
-    letter-spacing: -0.03em;
-    line-height: 1;
-    margin-bottom: 16px;
-  }
-
-  .pillar-text {
-    font-size: 14px;
-    color: var(--white-70);
-    line-height: 1.7;
-  }
-
-  .about-closing { display: none; }
-
-  /* ── PÚBLICO ── */
-  .audience-section {
-    padding: var(--section-pad) 0;
-    background: var(--navy-mid);
-    overflow: hidden;
-  }
-
-  .audience-title {
-    font-family: var(--font-display);
-    font-size: clamp(28px, 3.5vw, 44px);
-    font-weight: 400;
-    line-height: 1.2;
-    letter-spacing: -0.02em;
-    text-align: center;
-    margin-bottom: 16px;
-    max-width: 780px;
-    margin-left: auto;
-    margin-right: auto;
-  }
-
-  .audience-title strong { font-weight: 600; }
-
-  .audience-sub {
-    font-size: 16px;
-    color: var(--white-70);
-    text-align: center;
-    margin-bottom: 56px;
-    line-height: 1.6;
-  }
-
-  .audience-marquee-wrap {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    margin-bottom: 40px;
-  }
-
-  .audience-marquee-row {
-    overflow: hidden;
-    width: 100%;
-  }
-
-  .audience-marquee {
-    display: flex;
-    gap: 16px;
-    width: max-content;
-    animation: marquee-left 28s linear infinite;
-  }
-
-  .audience-marquee.reverse {
-    animation: marquee-right 28s linear infinite;
-  }
-
-  .audience-marquee:hover,
-  .audience-marquee.reverse:hover {
-    animation-play-state: paused;
-  }
-
-  @keyframes marquee-left {
-    0%   { transform: translateX(0); }
-    100% { transform: translateX(-50%); }
-  }
-
-  @keyframes marquee-right {
-    0%   { transform: translateX(-50%); }
-    100% { transform: translateX(0); }
-  }
-
-  .atag {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 16px 24px;
-    border-radius: 100px;
-    font-size: 15px;
-    font-weight: 600;
-    white-space: nowrap;
-    cursor: default;
-  }
-
-  .atag.cyan {
-    background: var(--cyan-muted);
-    color: var(--cyan);
-    border: 1px solid rgba(24,206,244,0.2);
-  }
-
-  .atag.pink {
-    background: var(--pink-muted);
-    color: #e00f79;
-    border: 1px solid rgba(224,15,121,0.25);
-  }
-
-  .atag-star {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    font-size: 12px;
-    flex-shrink: 0;
-  }
-
-  .atag.cyan .atag-star {
-    background: rgba(24,206,244,0.12);
-    color: var(--cyan);
-    border: 1px solid rgba(61,232,232,0.3);
-  }
-
-  .atag.pink .atag-star {
-    background: rgba(224,15,121,0.15);
-    color: #e00f79;
-    border: 1px solid rgba(224,15,121,0.3);
-  }
-
-  .audience-more {
-    text-align: center;
-    font-size: 22px;
-    font-weight: 600;
-    color: var(--white);
-    margin-top: 8px;
-    letter-spacing: -0.01em;
-  }
-  /* ── QUOTE DESTAQUE ── */
-  .quote-section {
-    position: relative;
-    padding: 104px 0;
-    overflow: hidden;
-  }
-
-  .quote-bg {
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-  }
-
-  .quote-bg img {
-    width: 100%; height: 100%;
-    object-fit: cover;
-    object-position: center 35%;
-    display: block;
-    filter: brightness(0.3) saturate(0.7);
-  }
-
-  .quote-bg-overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-      180deg,
-      rgba(35,23,49,0.6) 0%,
-      rgba(35,23,49,0.2) 50%,
-      rgba(35,23,49,0.6) 100%
-    );
-  }
-
-  .quote-block {
-    position: relative;
-    z-index: 1;
-    max-width: 860px;
-    margin: 0 auto;
-    text-align: center;
-    padding: 0 24px;
-  }
-
-  .quote-mark {
-    display: block;
-    font-family: var(--font-display);
-    font-size: 64px;
-    line-height: 0.7;
-    color: var(--pink);
-    margin-bottom: 24px;
-    font-weight: 600;
-    opacity: 0.6;
-  }
-
-  .quote-text {
-    font-family: var(--font-display);
-    font-size: clamp(24px, 3.5vw, 42px);
-    font-weight: 600;
-    color: var(--white);
-    line-height: 1.25;
-    letter-spacing: -0.025em;
-    text-shadow: 0 2px 20px rgba(0,0,0,0.4);
-  }
-
-  .quote-text em {
-    color: var(--pink);
-    font-style: normal;
-  }
-
-  .about-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 32px;
-  }
-
-  .tag {
-    background: var(--white-10);
-    border: 1px solid var(--navy-border);
-    border-radius: 100px;
-    padding: 8px 16px;
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--white-70);
-    transition: border-color 0.2s, color 0.2s;
-  }
-
-  .tag:hover { border-color: var(--pink); color: var(--pink); }
-
-  /* ── TRILHAS DE CONTEÚDO ──
-     Redesign baseado no mockup do Claude Design ("Trilhas Product Camp").
-     A dobra tem dois blocos:
-     1. GRADE DE PALESTRANTES — uma grade só, sem fileira que rola para o lado.
-        Cada card carrega o nome da trilha, então a pessoa aparece uma vez e a
-        trilha continua legível sem precisar de 4 fileiras separadas.
-     2. COORDENAÇÃO — painel da coordenação geral + abas das 4 trilhas e da
-        Sala PM3, onde cada aba abre a descrição e quem coordena.
-     A paleta é a do site: o mockup usa amarelo neon como acento único, que
-     aqui vira CIANO (palestrante) e ROSA (coordenação) — a mesma semântica de
-     cor já usada no resto da página. */
-  .tracks-section {
-    background: var(--navy-mid);
-  }
-
-  .tracks-header { margin-bottom: 40px; }
-  .tracks-header .section-subtitle { margin-top: 4px; }
-
-  /* ── GRADE DE PALESTRANTES ──
-     auto-fill com mínimo de 200px: no container de 1160px fecha exatamente
-     5 colunas. Palestrante novo entra antes dos "Em breve" e a grade se
-     reacomoda sozinha — nada de largura fixa para manter. */
-  .track-speakers {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-    gap: 20px;
-  }
-
-  .track-card {
-    display: flex;
-    flex-direction: column;
-    background: var(--navy-card);
-    border: 1px solid var(--navy-border);
-    border-radius: 16px;
-    overflow: hidden;
-    transition: border-color 0.25s, transform 0.25s;
-  }
-
-  .track-card:hover {
-    border-color: rgba(24,206,244,0.45);
-    transform: translateY(-4px);
-  }
-
-  /* Empresa no TOPO do card (composição do mockup). A altura fica reservada
-     mesmo quando não há empresa confirmada, para as fotos alinharem entre
-     todos os cards da fileira. */
-  .track-card-company {
-    display: block;
-    padding: 14px 16px 0;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--cyan);
-    line-height: 1.3;
-  }
-
-  /* Card sem empresa confirmada: um inline-block vazio basta para o bloco
-     formar uma linha, e a foto fica na mesma altura em todos os cards. Não usa
-     min-height porque, com box-sizing: border-box, o padding comeria a altura
-     mínima — nem caractere invisível, que viajaria junto no copiar e colar. */
-  .track-card-company:empty::after { content: ''; display: inline-block; }
-
-  .track-card-photo {
-    margin: 12px 16px 0;
-    border-radius: 10px;
-    overflow: hidden;
-    aspect-ratio: 4 / 5;
-    background: var(--navy);
-  }
-
-  .track-card-photo img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: top center;
-    display: block;
-    transition: transform 0.4s ease;
-  }
-
-  .track-card:hover .track-card-photo img { transform: scale(1.04); }
-
-  /* Foto quadrada com o rosto deslocado para a direita: o corte 4:5
-     centralizado cortaria o rosto na borda. Encostar o corte à direita
-     resolve sem refazer o arquivo. */
-  .track-card-photo--right img { object-position: top right; }
-
-  /* margin-top:auto encosta o bloco de texto na base: cards da mesma fileira
-     têm alturas de conteúdo diferentes, e assim o respiro sobra no meio, não
-     embaixo do cargo. */
-  .track-card-info {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    padding: 14px 16px 18px;
-  }
-
-  /* trilha da pessoa — ciano, o acento de "palestrante" no site */
-  .track-card-track {
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--cyan);
-    line-height: 1.3;
-  }
-
-  .track-card-name {
-    font-size: 15px;
-    font-weight: 600;
-    color: var(--white);
-    line-height: 1.25;
-  }
-
-  .track-card-role {
-    font-size: 12px;
-    color: var(--white-70);
-    line-height: 1.4;
-  }
-
-  /* ── CARD "EM BREVE" ──
-     Um por trilha, todos no fim da grade: sinaliza que ainda vem gente e em
-     qual trilha. É decorativo (aria-hidden), sem conteúdo indexável.
-     Fica OCULTO por padrão e só aparece a partir de 1160px — abaixo disso a
-     grade cai para 3 ou 2 colunas e os 4 placeholders viravam duas telas de
-     rolagem sem informação nenhuma. */
-  .track-card--soon {
-    display: none;
-    background: transparent;
-    border-style: dashed;
-  }
-
-  @media (min-width: 1160px) {
-    .track-card--soon { display: flex; }
-  }
-
-  .track-card--soon:hover {
-    border-color: var(--navy-border);
-    transform: none;
-  }
-
-  .track-card--soon .track-card-photo {
-    background: rgba(255,255,255,0.03);
-    display: grid;
-    place-items: center;
-  }
-
-  .track-card--soon .track-card-name {
-    color: var(--white-40);
-    font-weight: 500;
-  }
-
-  /* ── CARD "PALESTRANTE EM DESTAQUE" ──
-     Mesmo card, mesmo tamanho de foto e de texto. O modificador só acrescenta
-     o contorno, o selo sobre a foto e, quando há patrocinador, o rodapé
-     "Apresentado por". O destaque usa o --cyan do site; as outras três
-     cores vêm do briefing e ficam presas aqui — não são tokens do site.
-     - outline (e não border): não mexe nas dimensões. O offset de -1px põe o
-       contorno exatamente sobre a borda de 1px, com o mesmo raio de 16px.
-     - Altura: o card estica com a fileira, como os comuns, e as bases da
-       fileira ficam alinhadas. O margin-top:auto do .track-card-sponsor
-       encosta o rodapé na base, e os "Apresentado por" da fileira também se
-       alinham. Os destaques vêm sempre primeiro na grade. */
-  .track-card--featured {
-    --featured-accent: var(--cyan);
-    --featured-ink: #1E1435;
-    --featured-rule: #3F3366;
-    --featured-label: #C9C1DE;
-    outline: 1px solid var(--featured-accent);
-    outline-offset: -1px;
-  }
-
-  /* a foto vira container: o selo decide entre uma e duas linhas pela
-     largura da foto, não da tela (a grade é auto-fill) */
-  .track-card--featured .track-card-photo {
-    position: relative;
-    container-type: inline-size;
-  }
-
-  /* selo em cima da foto: absoluto, não ocupa altura no card */
-  .track-card-badge {
-    position: absolute;
-    top: 8px;
-    left: 8px;
-    z-index: 1;
-    max-width: calc(100% - 16px);
-    padding: 4px 10px;
-    border-radius: 999px;
-    background: var(--featured-accent);
-    color: var(--featured-ink);
-    font-size: 11px;
-    font-weight: 600;
-    line-height: 1.25;
-    text-transform: uppercase;
-    text-align: center;
-  }
-
-  /* Em uma linha o selo mede 170px e, com o respiro de 8px, pede uma foto
-     de 186px. Abaixo disso (desktop de 5 colunas, celular) ele vira um bloco
-     compacto de duas linhas, "PALESTRANTE / EM DESTAQUE" — o &nbsp; do HTML
-     segura "em Destaque" junto. */
-  @container (width < 186px) {
-    .track-card-badge { width: min-content; }
-  }
-
-  /* rótulo sempre em cima do logo: lado a lado, logos de larguras diferentes
-     quebravam em alturas diferentes e os rodapés da fileira desalinhavam */
-  .track-card-sponsor {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
-    margin: auto 16px 0;
-    padding: 12px 0 16px;
-    border-top: 1px solid var(--featured-rule);
-  }
-
-  .track-card-sponsor-label {
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--featured-label);
-    line-height: 1.3;
-  }
-
-  /* width/height do HTML já são o tamanho de exibição (altura até 24px):
-     a caixa fica reservada antes de o logo lazy carregar, sem salto */
-  .track-card-sponsor img {
-    display: block;
-    max-width: 100%;
-    height: auto;
-    max-height: 24px;
-  }
-
-  /* silhueta desenhada em CSS puro: zero requisição, zero KB */
-  .soon-avatar {
-    width: 46%;
-    aspect-ratio: 1;
-    position: relative;
-    opacity: 0.5;
-  }
-
-  .soon-avatar::before,
-  .soon-avatar::after {
-    content: '';
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
-    background: var(--white-40);
-  }
-
-  /* cabeça */
-  .soon-avatar::before {
-    top: 6%;
-    width: 42%;
-    aspect-ratio: 1;
-    border-radius: 50%;
-  }
-
-  /* ombros */
-  .soon-avatar::after {
-    bottom: 4%;
-    width: 78%;
-    height: 46%;
-    border-radius: 50% 50% 0 0 / 68% 68% 0 0;
-  }
-
-  /* ── COORDENAÇÃO DE CONTEÚDO ──
-     Segue a mesma dobra visual da grade (mesmo fundo, sem respiro duplo):
-     no mockup os dois blocos são um só. */
-  .general-coord {
-    background: var(--navy-mid);
-    padding-top: 0;
-  }
-
-  .general-coord .section-title { margin-bottom: 32px; }
-
-  /* painel da coordenação geral: foto ao lado do texto */
-  .gc-panel {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 28px;
-    background: var(--navy-card);
-    border: 1px solid var(--navy-border);
-    border-radius: 16px;
-    padding: 28px;
-    transition: border-color 0.25s;
-  }
-
-  .gc-panel:hover { border-color: rgba(223,12,120,0.4); }
-
-  .gc-photo {
-    flex: 0 0 160px;
-    width: 160px;
-    height: 160px;
-    border-radius: 12px;
-    overflow: hidden;
-    border: 1px solid var(--navy-border);
-    background: var(--navy);
-  }
-
-  .gc-photo img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: top center;
-    display: block;
-  }
-
-  .gc-body {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    flex: 1;
-    min-width: 240px;
-  }
-
-  .gc-label {
-    font-size: 11px;
-    font-weight: 600;
-    color: var(--pink);
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    line-height: 1.3;
-  }
-
-  .gc-name {
-    font-family: var(--font-display);
-    font-size: 26px;
-    font-weight: 600;
-    line-height: 1.15;
-    letter-spacing: -0.01em;
-  }
-
-  /* empresa e cargo na mesma linha, separados por travessão (como no mockup).
-     São dois elementos para o texto seguir selecionável e indexável. */
-  .gc-meta {
-    font-size: 15px;
-    color: var(--white-70);
-    line-height: 1.4;
-  }
-
-  .gc-company { font-weight: 600; color: var(--white); }
-
-  .gc-title::before { content: ' — '; }
-
-  .gc-desc {
-    font-size: 15px;
-    color: var(--white-70);
-    line-height: 1.65;
-    max-width: 660px;
-    margin-top: 8px;
-  }
-
-  /* ── ABAS DAS TRILHAS ──
-     Cada aba abre a descrição da trilha e quem coordena. Todo o conteúdo das
-     5 abas (4 trilhas + Sala PM3) está no HTML; o JS só troca o atributo hidden. */
-  .track-tabs-wrap { margin-top: 48px; }
-
-  /* Régua horizontal com sublinhado na aba ativa. No mobile ela vira uma grade
-     de chips (ver @media 1100px e 640px): as 5 abas precisam ficar TODAS visíveis
-     e clicáveis, e numa régua que rola as duas últimas ficavam fora da tela. */
-  .track-tabs {
-    display: flex;
-    gap: 8px;
-    border-bottom: 1px solid var(--navy-border);
-  }
-
-  .track-tab {
-    flex: 0 0 auto;
-    font-family: inherit;
-    font-size: 15px;
-    font-weight: 600;
-    line-height: 1.2;
-    padding: 12px 20px;
-    background: none;
-    border: none;
-    border-bottom: 2px solid transparent;
-    margin-bottom: -1px;
-    color: var(--white-40);
-    white-space: nowrap;
-    cursor: pointer;
-    transition: color 0.2s, border-color 0.2s;
-  }
-
-  .track-tab:hover { color: var(--white); }
-
-  .track-tab[aria-selected="true"] {
-    color: var(--white);
-    border-bottom-color: var(--pink);
-  }
-
-  .track-tab:focus-visible {
-    outline: 2px solid var(--cyan);
-    outline-offset: -4px;
-    border-radius: 8px 8px 0 0;
-  }
-
-  .track-panel { padding-top: 28px; }
-  .track-panel[hidden] { display: none; }
-  .track-panel:focus { outline: none; }
-
-  .track-panel-desc {
-    font-size: 15px;
-    line-height: 1.65;
-    color: var(--white-70);
-    max-width: 720px;
-    margin-bottom: 20px;
-  }
-
-  /* auto-fill (não auto-fit): com 2 coordenadores os cards ficam do tamanho
-     de uma coluna e alinham à esquerda, em vez de esticarem pela dobra toda */
-  .track-coords {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-    gap: 16px;
-  }
-
-  .coord-mini {
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
-    background: var(--navy-card);
-    border: 1px solid var(--navy-border);
-    border-radius: 12px;
-    padding: 14px;
-    transition: border-color 0.25s;
-  }
-
-  .coord-mini:hover { border-color: rgba(223,12,120,0.4); }
-
-  .coord-mini-photo {
-    flex: 0 0 56px;
-    width: 56px;
-    height: 56px;
-    border-radius: 10px;
-    overflow: hidden;
-    background: var(--navy);
-  }
-
-  .coord-mini-photo img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: top center;
-    display: block;
-  }
-
-  .coord-mini-info {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    min-width: 0;
-  }
-
-  /* ROSA = coordenação, o mesmo acento usado no painel da coordenação geral */
-  .coord-mini-label {
-    font-size: 9px;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--pink);
-    line-height: 1.3;
-  }
-
-  .coord-mini-name {
-    font-size: 15px;
-    font-weight: 600;
-    color: var(--white);
-    line-height: 1.25;
-  }
-
-  .coord-mini-role {
-    font-size: 12px;
-    color: var(--white-70);
-    line-height: 1.35;
-  }
-
-  /* "Insider PM3": tag discreta numa linha extra, com o acento ciano do site */
-  .coord-mini-tag {
-    align-self: flex-start;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    color: var(--cyan);
-    border: 1px solid var(--navy-border);
-    border-radius: 999px;
-    padding: 2px 8px;
-    line-height: 1.3;
-  }
-
-  /* ── RESPONSIVIDADE ── */
-  @media (max-width: 768px) {
-    .tracks-header { margin-bottom: 28px; }
-
-    .gc-panel {
-      gap: 20px;
-      padding: 24px;
-    }
-
-    .gc-photo {
-      flex: 0 0 120px;
-      width: 120px;
-      height: 120px;
-    }
-
-    .gc-name { font-size: 22px; }
-    .gc-meta { font-size: 14px; }
-    .gc-desc { font-size: 14px; }
-
-    .track-tabs-wrap { margin-top: 36px; }
-  }
-
-  /* ── ABAS COMO CHIPS (até 1100px) ──
-     A régua horizontal precisa de ~1015px para caber as 5 abas. Abaixo disso
-     a última saía da tela e ainda dava rolagem horizontal na página. Viram chips numa grade: as 5 abas ficam TODAS
-     visíveis e clicáveis, sem rolagem lateral e sem corte.
-     grid-auto-rows: 1fr iguala a altura dos chips quando um nome quebra em
-     duas linhas. */
-  @media (max-width: 1100px) {
-    .track-tabs {
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      grid-auto-rows: 1fr;
-      gap: 8px;
-      border-bottom: none;
-    }
-
-    .track-tab {
-      /* alvo de toque confortável: 48px de altura mínima */
-      min-height: 48px;
-      padding: 12px 10px;
-      text-align: center;
-      white-space: normal;
-      background: var(--navy-card);
-      border: 1px solid var(--navy-border);
-      border-radius: 10px;
-      margin-bottom: 0;
-      transition: color 0.2s, border-color 0.2s, background 0.2s;
-    }
-
-    /* sem sublinhado aqui: o chip inteiro vira o indicador */
-    .track-tab[aria-selected="true"] {
-      border-color: var(--pink);
-      background: var(--pink-muted);
-    }
-
-    .track-tab:focus-visible { outline-offset: -3px; border-radius: 10px; }
-
-    .track-panel { padding-top: 24px; }
-  }
-
-  /* Tablet (641–900px): 5 chips numa linha ficariam com ~120px e os nomes
-     longos quebrariam em 3 linhas. Grade de 6 colunas: 3 chips em cima
-     (2 colunas cada) e 2 embaixo (3 colunas cada). */
-  @media (min-width: 641px) and (max-width: 900px) {
-    .track-tabs { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-    .track-tab { grid-column: span 2; }
-    .track-tab:nth-child(n+4) { grid-column: span 3; }
-  }
-
-  @media (max-width: 640px) {
-    /* 2 colunas fixas: com auto-fill a grade cairia para 1 coluna e a dobra
-       ficaria com 10 cards empilhados */
-    .track-speakers {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-    }
-
-    .track-card-company { padding: 12px 12px 0; font-size: 10px; }
-    .track-card-photo { margin: 10px 12px 0; }
-    .track-card-info { padding: 12px 12px 16px; gap: 5px; }
-    /* "BUILDING & AUTOMATION" é o rótulo mais longo e quebrava em 2 linhas na
-       coluna estreita, desalinhando o nome em relação ao card vizinho */
-    .track-card-track { font-size: 9px; letter-spacing: 0.06em; }
-    .track-card-name { font-size: 14px; }
-    .track-card-role { font-size: 11.5px; }
-    /* rodapé do destaque acompanha o respiro lateral de 12px do card */
-    .track-card-sponsor { margin: auto 12px 0; padding: 10px 0 14px; }
-
-    /* No celular os chips passam para 2 colunas (2+2+1): em mais colunas eles
-       ficariam com ~80px e todo nome de trilha quebraria em três linhas. */
-    .track-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    /* 5 abas em 2 colunas: a última ocupa a linha inteira */
-    .track-tab:last-child { grid-column: 1 / -1; }
-    .track-tab { font-size: 13px; }
-
-    .track-panel-desc { font-size: 14px; }
-    .track-coords { grid-template-columns: 1fr; }
-
-    /* ── FOTO DA COORDENAÇÃO NO MOBILE ──
-       Mesmo tamanho e tratamento da foto da Priscila Lugão no .gc-panel
-       (120px, raio 12, borda) — pedido da PM3. Com a foto grande o card empilha,
-       igual ao painel da coordenação geral. Vale só para os cards de
-       coordenação: o card de palestrante segue o tamanho do mockup. */
-    .coord-mini {
-      flex-direction: column;
-      gap: 14px;
-      padding: 16px;
-    }
-
-    .coord-mini-photo {
-      flex: 0 0 auto;
-      width: 120px;
-      height: 120px;
-      border-radius: 12px;
-      border: 1px solid var(--navy-border);
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .track-card,
-    .track-card-photo img {
-      transition: none;
-    }
-
-    .track-card:hover { transform: none; }
-    .track-card:hover .track-card-photo img { transform: none; }
-  }
-
-  /* ── KEYNOTES INTERNACIONAIS ── */
-  .keynote { background: var(--navy); }
-
-  /* um card por keynote, lado a lado no desktop */
-  .keynote-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 32px;
-    align-items: stretch;
-    margin-top: 48px;
-  }
-
-  /* card do palestrante: perfil à esquerda, bio + credenciais à direita */
-  .keynote-card {
-    background: var(--navy-card);
-    border: 1px solid var(--navy-border);
-    border-radius: 16px;
-    padding: 36px 32px;
-    display: grid;
-    grid-template-columns: 180px minmax(0, 1fr);
-    gap: 28px;
-    align-items: start;
-    transition: border-color 0.25s, transform 0.25s;
-  }
-
-  .keynote-card:hover {
-    border-color: rgba(223,12,120,0.4);
-    transform: translateY(-4px);
-  }
-
-  .keynote-profile { text-align: center; }
-
-  /* foto circular ampliada */
-  .keynote-photo {
-    width: 180px;
-    height: 180px;
-    border-radius: 50%;
-    overflow: hidden;
-    margin: 0 auto 24px;
-    border: 2px solid var(--pink);
-    background: var(--navy);
-  }
-
-  .keynote-photo img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: top center;
-    transition: transform 0.4s ease;
-  }
-
-  .keynote-card:hover .keynote-photo img { transform: scale(1.04); }
-
-  /* nome na pílula branca, um pouco maior */
-  .keynote-name {
-    display: inline-block;
-    background: white;
-    border-radius: 100px;
-    padding: 10px 22px;
-    font-family: var(--font-display);
-    font-size: 17px;
-    font-weight: 600;
-    color: #111;
-    line-height: 1.2;
-    letter-spacing: 0.01em;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.25);
-    margin-bottom: 16px;
-  }
-
-  .keynote-role {
-    font-size: 11px;
-    font-weight: 600;
-    color: var(--pink);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    line-height: 1.6;
-  }
-
-  /* coluna direita: bio + credenciais */
-  .keynote-bio {
-    font-size: 15px;
-    color: var(--white-70);
-    line-height: 1.7;
-    margin-bottom: 28px;
-  }
-
-  .keynote-bio strong { color: var(--white); font-weight: 600; }
-
-  .keynote-creds {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-  }
-
-  .cred-card {
-    display: flex;
-    gap: 14px;
-    align-items: flex-start;
-  }
-
-  /* chip de ícone — mesmo padrão do .stat-icon */
-  .cred-icon {
-    flex-shrink: 0;
-    width: 40px; height: 40px;
-    border-radius: 8px;
-    background: var(--pink-muted);
-    border: 1px solid rgba(223,12,120,0.2);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .cred-icon svg {
-    width: 18px; height: 18px;
-    stroke: var(--pink);
-    fill: none;
-    stroke-width: 1.8;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-
-  .cred-title {
-    font-family: var(--font-display);
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--white);
-    line-height: 1.3;
-    margin-bottom: 4px;
-  }
-
-  .cred-desc {
-    font-size: 13px;
-    color: var(--white-70);
-    line-height: 1.55;
-  }
-
-  /* abaixo de 1200px os dois cards lado a lado deixariam ~200px para o texto */
-  @media (max-width: 1200px) {
-    .keynote-grid { grid-template-columns: 1fr; }
-  }
-
-  @media (max-width: 640px) {
-    .keynote-card {
-      grid-template-columns: 1fr;
-      gap: 28px;
-      padding: 32px 24px;
-    }
-    .keynote-bio { text-align: center; }
-    /* o título já quebra sozinho a 28px; a quebra forçada geraria uma 3ª linha solta */
-    .keynote .section-title br { display: none; }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .keynote-card,
-    .keynote-photo img {
-      transition: none;
-    }
-
-    .keynote-card:hover { transform: none; }
-    .keynote-card:hover .keynote-photo img { transform: none; }
-  }
-
-  /* ── AGENDA ──
-     Chamada para a programação completa, publicada fora do site. Fundo --navy
-     para alternar com as seções vizinhas (coordenação e venue são --navy-mid);
-     a caixa de destaque sobe um tom com --navy-card.
-     O scroll-margin-top da âncora #agenda fica junto da faixa do topo. */
-  .agenda-section {
-    background: var(--navy);
-  }
-
-  /* cabeçalho à esquerda; a pílula do local divide a linha com o título e
-     desce para baixo dele quando as colunas empilham */
-  .agenda-heading {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px 32px;
-    margin-bottom: 40px;
-  }
-
-  .agenda-heading .section-title { margin-bottom: 0; }
-
-  .agenda-venue {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 8px 16px;
-    border: 1px solid var(--navy-border);
-    border-radius: 999px;
-    font-size: 14px;
-    line-height: 1.4;
-    color: var(--white-70);
-  }
-
-  .agenda-venue svg {
-    flex-shrink: 0;
-    width: 16px;
-    height: 16px;
-    color: var(--cyan);
-  }
-
-  .agenda-box {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 56px;
-    padding: 56px;
-    background: var(--navy-card);
-    border: 1px solid var(--navy-border);
-    border-radius: 24px;
-  }
-
-  .agenda-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 16px;
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--white-70);
-  }
-
-  .agenda-badge::before {
-    content: '';
-    flex-shrink: 0;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--pink);
-  }
-
-  .agenda-box-title {
-    font-family: var(--font-display);
-    font-size: clamp(24px, 3vw, 32px);
-    font-weight: 600;
-    line-height: 1.2;
-    letter-spacing: -0.01em;
-    margin-bottom: 12px;
-  }
-
-  .agenda-box-text {
-    max-width: 560px;
-    margin-bottom: 24px;
-    font-size: 17px;
-    line-height: 1.65;
-    color: var(--white-70);
-  }
-
-  .agenda-chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    list-style: none;
-  }
-
-  /* informativas, não clicáveis: sem o hover da .tag */
-  .agenda-chips li {
-    padding: 6px 14px;
-    background: var(--white-10);
-    border-radius: 999px;
-    font-size: 14px;
-    line-height: 1.4;
-    color: var(--white);
-    white-space: nowrap;
-  }
-
-  .agenda-action {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 12px;
-  }
-
-  /* variante grande do .btn-primary: herda fundo, hover e transição */
-  .agenda-cta {
-    justify-content: center;
-    min-height: 56px;
-    font-size: 17px;
-    white-space: nowrap;
-  }
-
-  .agenda-cta svg {
-    flex-shrink: 0;
-    width: 20px;
-    height: 20px;
-  }
-
-  .agenda-cta:focus-visible {
-    outline: 2px solid var(--cyan);
-    outline-offset: 3px;
-  }
-
-  .agenda-dates {
-    font-size: 14px;
-    color: var(--white-70);
-    text-align: center;
-  }
-
-  /* 1024px, e não os 900px do menu, para pegar também o tablet deitado */
-  @media (max-width: 1024px) {
-    .agenda-heading {
-      flex-direction: column;
-      align-items: flex-start;
-    }
-
-    .agenda-box {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 32px;
-      padding: 40px;
-    }
-
-    .agenda-action { align-items: stretch; }
-    .agenda-cta { width: 100%; }
-  }
-
-  @media (max-width: 560px) {
-    .agenda-heading { margin-bottom: 32px; }
-    .agenda-venue { padding: 8px 14px; font-size: 13px; }
-    .agenda-box { padding: 28px 20px; border-radius: 20px; }
-    .agenda-box-text { font-size: 16px; }
-    .agenda-cta { padding: 16px 20px; font-size: 16px; white-space: normal; }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .agenda-cta:hover { transform: none; }
-  }
-
-  /* ── VENUE ── */
-  .venue-section { background: var(--navy-mid); }
-
-  .venue-layout {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 48px;
-    align-items: start;
-    margin-top: 56px;
-  }
-
-  /* coluna esquerda — âncora de texto */
-  .venue-text { }
-
-  .venue-address {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: var(--pink-muted);
-    border: 1px solid rgba(223,12,120,0.2);
-    border-radius: 100px;
-    padding: 8px 16px;
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--pink);
-    margin-bottom: 32px;
-  }
-
-  .venue-address svg { width: 14px; height: 14px; flex-shrink: 0; }
-
-  .venue-headline {
-    font-family: var(--font-display);
-    font-size: clamp(26px, 3vw, 38px);
-    font-weight: 600;
-    line-height: 1.15;
-    letter-spacing: -0.02em;
-    margin-bottom: 24px;
-  }
-
-  .venue-desc {
-    font-size: 16px;
-    color: var(--white-70);
-    line-height: 1.7;
-    margin-bottom: 32px;
-  }
-
-  .venue-features {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-  }
-
-  .venue-feature {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    font-size: 14px;
-    color: var(--white-70);
-  }
-
-  .venue-feature-dot {
-    width: 6px; height: 6px;
-    border-radius: 50%;
-    background: var(--pink);
-    flex-shrink: 0;
-  }
-
-  /* coluna direita — mosaico de fotos */
-  .venue-photos {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: auto auto;
-    gap: 8px;
-  }
-
-  .venue-photo {
-    border-radius: 16px;
-    overflow: hidden;
-    background: var(--navy-card);
-    border: 1px solid var(--navy-border);
-  }
-
-  .venue-photo:first-child {
-    grid-column: span 2;
-    aspect-ratio: 16/8;
-  }
-
-  .venue-photo:not(:first-child) {
-    aspect-ratio: 4/3;
-  }
-
-  .venue-photo img {
-    width: 100%; height: 100%;
-    object-fit: cover;
-    display: block;
-    transition: transform 0.4s ease;
-  }
-
-  .venue-photo:hover img { transform: scale(1.04); }
-
   /* ── TICKETS ── */
   .tickets {
     position: relative;
@@ -2041,19 +623,6 @@ window.dataLayer = window.dataLayer || [];
     font-size: 22px;
   }
 
-  .ticket-features li {
-    font-size: 13px;
-  }
-
-  .tickets-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    margin-bottom: 56px;
-    flex-wrap: wrap;
-    gap: 24px;
-  }
-
   .tickets-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -2105,9 +674,6 @@ window.dataLayer = window.dataLayer || [];
   }
 
   /* Card sem bloco de preço (ingresso esgotado): repõe o respiro do .ticket-price */
-  .ticket-name--sem-preco {
-    margin-bottom: 24px;
-  }
 
   .ticket-price {
     font-size: 13px;
@@ -2121,32 +687,6 @@ window.dataLayer = window.dataLayer || [];
     color: var(--pink-light);
     display: block;
     margin-top: 4px;
-  }
-
-  .ticket-features {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    margin-bottom: 32px;
-  }
-
-  .ticket-features li {
-    display: flex;
-    align-items: flex-start;
-    gap: 8px;
-    font-size: 14px;
-    color: var(--white-70);
-    line-height: 1.4;
-  }
-
-  .ticket-features li::before {
-    content: '✓';
-    color: var(--pink);
-    font-weight: 600;
-    font-size: 13px;
-    flex-shrink: 0;
-    margin-top: 1px;
   }
 
   /* ── GROUPS ── */
@@ -2197,14 +737,6 @@ window.dataLayer = window.dataLayer || [];
     gap: 32px;
     flex-wrap: wrap;
     width: 100%;
-  }
-
-  .groups-text .groups-title {
-    font-family: var(--font-display);
-    font-size: 26px;
-    font-weight: 600;
-    margin-bottom: 8px;
-    letter-spacing: -0.02em;
   }
 
   .groups-text p {
@@ -2432,20 +964,6 @@ window.dataLayer = window.dataLayer || [];
     .cota--startup .sponsor-logo img { height: 22px; max-width: 110px; }
   }
 
-  .sponsors-divider {
-    width: 1px;
-    height: 32px;
-    background: var(--navy-border);
-    display: none;
-  }
-
-  .sponsors-cta {
-    text-align: center;
-    margin-top: 56px;
-    padding-top: 40px;
-    border-top: 1px solid var(--navy-border);
-  }
-
   /* ── FAQ ── */
   .faq { background: var(--navy-mid); }
 
@@ -2641,202 +1159,13 @@ window.dataLayer = window.dataLayer || [];
 
     .hero-title { max-width: 100%; }
 
-
     .stats-grid { grid-template-columns: repeat(2, 1fr); }
     .stat-item:nth-child(3)::before { display: none; }
-
-    .about-inner { grid-template-columns: 1fr; }
-    .pillars-grid { grid-template-columns: 1fr 1fr; }
-    .venue-layout { grid-template-columns: 1fr; }
-    .venue-photos { grid-template-columns: 1fr 1fr; }
-    .venue-photo:first-child { grid-column: span 2; aspect-ratio: 16/7; }
     .tickets-grid { grid-template-columns: 1fr; }
     .groups-content { padding: 32px 32px; }
     .groups-banner { padding: 32px 32px; }
     .footer-inner { grid-template-columns: 1fr; gap: 32px; }
     .footer-bottom { flex-direction: column; text-align: center; }
-  }
-
-
-
-  /* ── HOTÉIS ── */
-  .hotels-section { background: var(--navy); }
-
-  .hotels-address {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 14px;
-    color: var(--white-70);
-    margin-top: 24px;
-    padding: 8px 16px;
-    background: var(--white-10);
-    border: 1px solid var(--navy-border);
-    border-radius: 8px;
-  }
-
-  .hotels-address svg {
-    width: 14px; height: 14px;
-    flex-shrink: 0;
-    color: var(--pink);
-  }
-
-  .hotels-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 16px;
-    margin-top: 48px;
-  }
-
-  .hotel-card {
-    background: var(--navy-card);
-    border: 1px solid var(--navy-border);
-    border-radius: 16px;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    transition: border-color 0.25s, transform 0.25s;
-  }
-
-  .hotel-card:hover {
-    border-color: rgba(223,12,120,0.35);
-    transform: translateY(-3px);
-  }
-
-  .hotel-card-top {
-    background: linear-gradient(135deg, rgba(223,12,120,0.12) 0%, transparent 70%);
-    border-bottom: 1px solid var(--navy-border);
-    padding: 24px 24px 16px;
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 16px;
-  }
-
-  .hotel-name {
-    font-family: var(--font-display);
-    font-size: 15px;
-    font-weight: 600;
-    color: var(--white);
-    line-height: 1.3;
-  }
-
-  .hotel-discount {
-    background: var(--pink);
-    color: white;
-    font-size: 12px;
-    font-weight: 600;
-    padding: 4px 8px;
-    border-radius: 100px;
-    white-space: nowrap;
-    flex-shrink: 0;
-    letter-spacing: 0.02em;
-  }
-
-  .hotel-card-body {
-    padding: 16px 24px;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    flex: 1;
-  }
-
-  .hotel-code-wrap {
-    background: rgba(24,206,244,0.07);
-    border: 1px solid rgba(24,206,244,0.2);
-    border-radius: 8px;
-    padding: 8px 16px;
-  }
-
-  .hotel-code-label {
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--white-40);
-    margin-bottom: 4px;
-  }
-
-  .hotel-code {
-    font-size: 15px;
-    font-weight: 600;
-    color: var(--cyan);
-    letter-spacing: 0.04em;
-    font-family: var(--font-display);
-  }
-
-  .hotel-period {
-    font-size: 13px;
-    color: var(--white-70);
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .hotel-period svg {
-    width: 13px; height: 13px;
-    flex-shrink: 0;
-    opacity: 0.5;
-  }
-
-  .hotel-contacts {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  .hotel-contact {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 13px;
-    color: var(--white-70);
-    transition: color 0.2s;
-    text-decoration: none;
-  }
-
-  .hotel-contact:hover { color: var(--white); }
-
-  .hotel-contact svg {
-    width: 13px; height: 13px;
-    flex-shrink: 0;
-    opacity: 0.6;
-  }
-
-  .hotel-links {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  .hotel-link {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 13px;
-    color: var(--pink-light);
-    text-decoration: none;
-    transition: color 0.2s;
-  }
-
-  .hotel-link:hover { color: var(--white); }
-
-  .hotel-tip {
-    font-size: 12px;
-    color: var(--white-40);
-    line-height: 1.5;
-    font-style: italic;
-    border-top: 1px solid var(--navy-border);
-    padding-top: 16px;
-    margin-top: 4px;
-  }
-
-  @media (max-width: 1100px) {
-    .hotels-grid { grid-template-columns: repeat(2, 1fr); }
-  }
-
-  @media (max-width: 640px) {
-    .hotels-grid { grid-template-columns: 1fr; }
   }
 
   /* ── FADE IN AO SCROLL ── */
@@ -2871,10 +1200,6 @@ window.dataLayer = window.dataLayer || [];
   .is-centered { justify-content: center; }
   .text-center { text-align: center; }
   .section-subtitle--center { margin: 0 auto; }
-  .section-title--sm { font-size: clamp(22px, 2.6vw, 30px); }
-  .venue-img--center { object-position: center center; }
-  .venue-img--top { object-position: center top; }
-  .venue-img--low { object-position: center 20%; }
   .lote-badge {
     display: inline-block; background: var(--cyan); color: #111;
     font-size: 11px; font-weight: 600; padding: 3px 8px;
@@ -2899,12 +1224,6 @@ window.dataLayer = window.dataLayer || [];
   @media (max-width: 370px) {
     .hero-actions .btn-primary { padding: 16px 20px; }
   }
-  .vip-intro {
-    font-size: 13px; font-weight: 600; color: var(--white-70);
-    margin: 4px 0 8px; padding-left: 2px;
-  }
-  .ticket-note { font-size: 12px; color: var(--white-40); margin-top: 8px; text-align: center; }
-  .muted-line { font-size: 12px; color: var(--white-40); margin-bottom: 4px; }
   @media (max-width: 560px) {
     section { padding: 64px 0; }
     .hero-title { font-size: 32px; }
@@ -2915,14 +1234,11 @@ window.dataLayer = window.dataLayer || [];
   /* Faixa do topo (temporária, sai em meados de janeiro/2027).
      Fundo --pink com texto branco: 4,7:1. */
   .topbar {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    z-index: 101;
     display: flex;
     align-items: center;
     justify-content: center;
-    height: var(--topbar-h);
-    padding: 0 16px;
+    min-height: 40px;
+    padding: 9px 16px;
     background: var(--pink);
     color: var(--white);
     font-size: 14px;
@@ -2931,7 +1247,12 @@ window.dataLayer = window.dataLayer || [];
   }
   .topbar:hover span { text-decoration: underline; text-underline-offset: 3px; }
   .topbar:focus-visible { outline: 2px solid var(--white); outline-offset: -4px; }
-  @media (max-width: 560px) { .topbar { font-size: 13px; } }
+  .topbar-short { display: none; }
+  @media (max-width: 560px) {
+    .topbar { font-size: 13px; }
+    .topbar-long { display: none; }
+    .topbar-short { display: inline; }
+  }
 
   .hero-inner--split {
     display: grid;
@@ -3022,14 +1343,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 
 <!-- FAIXA DO TOPO (temporária, sai em meados de janeiro/2027).
-     Para desligar: apague este bloco inteiro — a altura (--topbar-h) volta a 0 sozinha. -->
-<a href="https://backstageproducoes.alboompro.com/proof/s/pcamp-26?utm_source=site&amp;utm_medium=home&amp;utm_campaign=pcamp27_prevenda&amp;utm_content=faixa_fotos" target="_blank" rel="noopener" class="topbar"><span>As fotos do PCamp 26 chegaram. Ache as suas pelo reconhecimento facial, marque @productcamp e reviva os dois dias →</span></a>
+     Para desligar: apague só o <a class="topbar"> abaixo (o <header> fica) — a altura (--topbar-h) volta a 0 sozinha. -->
+<header class="site-header" id="siteHeader">
+<a href="https://backstageproducoes.alboompro.com/proof/s/pcamp-26?utm_source=site&amp;utm_medium=home&amp;utm_campaign=pcamp27_prevenda&amp;utm_content=faixa_fotos" target="_blank" rel="noopener" class="topbar"><span class="topbar-long">As fotos do PCamp 26 chegaram. Ache as suas pelo reconhecimento facial, marque @productcamp e reviva os dois dias →</span><span class="topbar-short">As fotos do PCamp 26 chegaram. Ache as suas →</span></a>
 
 <!-- NAV -->
-<nav>
+<nav aria-label="Principal">
   <div class="nav-inner">
     <a href="/" class="nav-logo" aria-label="Product Camp — página inicial">
-      <img src="assets/img/brand/logo_escuro.svg" alt="productcamp" width="140" height="32" fetchpriority="high" class="logo-img logo-img--header">
+      <img src="assets/img/brand/logo_escuro.svg" alt="productcamp" width="208" height="32" fetchpriority="high" class="logo-img logo-img--header">
     </a>
 
     <ul class="nav-links" id="navLinks">
@@ -3040,8 +1362,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <li><a href="https://www.sympla.com.br/evento/product-camp-2027-sao-paulo/3637188?utm_source=site&amp;utm_medium=home&amp;utm_campaign=pcamp27_prevenda&amp;utm_content=header" target="_blank" rel="noopener" class="nav-cta">Garantir ingresso</a></li>
     </ul>
 
-    <button class="nav-mobile-toggle" id="mobileToggle" aria-label="Menu">
-      <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <button type="button" class="nav-mobile-toggle" id="mobileToggle" aria-label="Abrir menu" aria-controls="navLinks" aria-expanded="false">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <rect y="4" width="22" height="2" rx="1" fill="white"/>
         <rect y="10" width="22" height="2" rx="1" fill="white"/>
         <rect y="16" width="22" height="2" rx="1" fill="white"/>
@@ -3049,6 +1371,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </button>
   </div>
 </nav>
+</header>
 
 <main>
 <!-- HERO -->
@@ -3079,7 +1402,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <figure class="media-frame hero-media">
       <!-- TODO: trocar pelo arquivo final foto-01-hero se o original mudar (assets/img/pcamp26/) -->
       <picture>
-<source type="image/webp" srcset="assets/img/pcamp26/foto-01-hero-800.webp 800w, assets/img/pcamp26/foto-01-hero-1200.webp 1200w, assets/img/pcamp26/foto-01-hero-2000.webp 2000w" sizes="(min-width: 900px) 520px, calc(100vw - 48px)">
+<source type="image/webp" srcset="assets/img/pcamp26/foto-01-hero-800.webp 800w, assets/img/pcamp26/foto-01-hero-1200.webp 1200w" sizes="(min-width: 900px) 520px, calc(100vw - 48px)">
 <img src="assets/img/pcamp26/foto-01-hero.jpg" width="1600" height="1067" alt="Três pessoas de braços abertos no palco principal lotado do Product Camp 2026" fetchpriority="high" decoding="async">
 </picture>
     </figure>
@@ -3139,27 +1462,27 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
     <div class="photos-grid">
       <figure class="photo photo--lg"><picture>
-<source type="image/webp" srcset="assets/img/pcamp26/foto-02-plateia-800.webp 800w, assets/img/pcamp26/foto-02-plateia-1200.webp 1200w, assets/img/pcamp26/foto-02-plateia-2000.webp 2000w" sizes="(min-width: 901px) 760px, 100vw">
+<source type="image/webp" srcset="assets/img/pcamp26/foto-02-plateia-800.webp 800w, assets/img/pcamp26/foto-02-plateia-1200.webp 1200w, assets/img/pcamp26/foto-02-plateia-1600.webp 1600w" sizes="(min-width: 901px) 760px, calc(100vw - 48px)">
 <img src="assets/img/pcamp26/foto-02-plateia.jpg" width="1600" height="1067" alt="Plateia lotada assistindo a uma palestra no palco principal do Product Camp 2026, sob luz rosa" loading="lazy" decoding="async">
 </picture></figure>
       <figure class="photo photo--md"><picture>
-<source type="image/webp" srcset="assets/img/pcamp26/foto-03-networking-800.webp 800w, assets/img/pcamp26/foto-03-networking-1200.webp 1200w, assets/img/pcamp26/foto-03-networking-2000.webp 2000w" sizes="(min-width: 901px) 380px, 100vw">
+<source type="image/webp" srcset="assets/img/pcamp26/foto-03-networking-800.webp 800w, assets/img/pcamp26/foto-03-networking-1200.webp 1200w, assets/img/pcamp26/foto-03-networking-1600.webp 1600w" sizes="(min-width: 901px) 380px, (min-width: 561px) calc(50vw - 32px), calc(100vw - 48px)">
 <img src="assets/img/pcamp26/foto-03-networking.jpg" width="1600" height="1067" alt="Participantes conversando em mesas no espaço de networking do Product Camp 2026" loading="lazy" decoding="async">
 </picture></figure>
       <figure class="photo"><picture>
-<source type="image/webp" srcset="assets/img/pcamp26/foto-04-keynote-800.webp 800w, assets/img/pcamp26/foto-04-keynote-1200.webp 1200w, assets/img/pcamp26/foto-04-keynote-2000.webp 2000w" sizes="(min-width: 901px) 280px, 100vw">
+<source type="image/webp" srcset="assets/img/pcamp26/foto-04-keynote-800.webp 800w, assets/img/pcamp26/foto-04-keynote-1200.webp 1200w, assets/img/pcamp26/foto-04-keynote-1600.webp 1600w" sizes="(min-width: 901px) 280px, (min-width: 561px) calc(50vw - 32px), calc(100vw - 48px)">
 <img src="assets/img/pcamp26/foto-04-keynote.jpg" width="1600" height="1067" alt="Keynote no palco do Product Camp 2026, com slide sobre o espectro do vibe coding" loading="lazy" decoding="async">
 </picture></figure>
       <figure class="photo"><picture>
-<source type="image/webp" srcset="assets/img/pcamp26/foto-05-happy-hour-800.webp 800w, assets/img/pcamp26/foto-05-happy-hour-1200.webp 1200w, assets/img/pcamp26/foto-05-happy-hour-2000.webp 2000w" sizes="(min-width: 901px) 280px, 100vw">
+<source type="image/webp" srcset="assets/img/pcamp26/foto-05-happy-hour-800.webp 800w, assets/img/pcamp26/foto-05-happy-hour-1200.webp 1200w, assets/img/pcamp26/foto-05-happy-hour-1600.webp 1600w" sizes="(min-width: 901px) 280px, (min-width: 561px) calc(50vw - 32px), calc(100vw - 48px)">
 <img src="assets/img/pcamp26/foto-05-happy-hour.jpg" width="1600" height="1067" alt="Participantes assistindo à apresentação de DJ e bateria no happy hour do Product Camp 2026" loading="lazy" decoding="async">
 </picture></figure>
       <figure class="photo"><picture>
-<source type="image/webp" srcset="assets/img/pcamp26/foto-06-vip-800.webp 800w, assets/img/pcamp26/foto-06-vip-1200.webp 1200w, assets/img/pcamp26/foto-06-vip-2000.webp 2000w" sizes="(min-width: 901px) 280px, 100vw">
+<source type="image/webp" srcset="assets/img/pcamp26/foto-06-vip-800.webp 800w, assets/img/pcamp26/foto-06-vip-1200.webp 1200w, assets/img/pcamp26/foto-06-vip-1600.webp 1600w" sizes="(min-width: 901px) 280px, (min-width: 561px) calc(50vw - 32px), calc(100vw - 48px)">
 <img src="assets/img/pcamp26/foto-06-vip.jpg" width="1600" height="1067" alt="Área VIP do Product Camp 2026, com mesas de coworking e participantes trabalhando" loading="lazy" decoding="async">
 </picture></figure>
       <figure class="photo"><picture>
-<source type="image/webp" srcset="assets/img/pcamp26/foto-07-comunidade-800.webp 800w, assets/img/pcamp26/foto-07-comunidade-1200.webp 1200w, assets/img/pcamp26/foto-07-comunidade-2000.webp 2000w" sizes="(min-width: 901px) 280px, 100vw">
+<source type="image/webp" srcset="assets/img/pcamp26/foto-07-comunidade-800.webp 800w, assets/img/pcamp26/foto-07-comunidade-1200.webp 1200w, assets/img/pcamp26/foto-07-comunidade-1600.webp 1600w" sizes="(min-width: 901px) 280px, calc(100vw - 48px)">
 <img src="assets/img/pcamp26/foto-07-comunidade.jpg" width="1600" height="1067" alt="Grupo de participantes acenando em frente ao arco rosa do pcamp na entrada do Product Camp 2026" loading="lazy" decoding="async">
 </picture></figure>
     </div>
@@ -3217,7 +1540,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
       <div class="groups-banner">
         <div class="groups-bg">
-          <img src="assets/img/bg/tickets-crowd.webp" width="1280" height="854" alt="">
+          <img src="assets/img/bg/tickets-crowd.webp" width="1280" height="854" alt="" loading="lazy" decoding="async">
         </div>
         <div class="groups-content">
           <div class="groups-text">
@@ -3245,7 +1568,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
       <figure class="media-frame">
         <picture>
-<source type="image/webp" srcset="assets/img/pcamp26/foto-08-patrocinio-800.webp 800w, assets/img/pcamp26/foto-08-patrocinio-1200.webp 1200w, assets/img/pcamp26/foto-08-patrocinio-2000.webp 2000w" sizes="(min-width: 900px) 520px, calc(100vw - 48px)">
+<source type="image/webp" srcset="assets/img/pcamp26/foto-08-patrocinio-800.webp 800w, assets/img/pcamp26/foto-08-patrocinio-1200.webp 1200w, assets/img/pcamp26/foto-08-patrocinio-1600.webp 1600w" sizes="(min-width: 900px) 520px, calc(100vw - 48px)">
 <img src="assets/img/pcamp26/foto-08-patrocinio.jpg" width="1600" height="1067" alt="Estandes de patrocinadores com participantes circulando na feira de negócios do Product Camp 2026" loading="lazy" decoding="async">
 </picture>
       </figure>
@@ -3457,16 +1780,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="sponsors-tier-label">Apoio</div>
       <div class="sponsors-logos">
         <a href="https://alun.com.br/" target="_blank" rel="noopener" class="sponsor-logo">
-          <img src="assets/img/sponsors/Alun_.avif" width="512" height="124" alt="Alun">
+          <img src="assets/img/sponsors/Alun_.avif" width="512" height="124" loading="lazy" alt="Alun">
         </a>
         <a href="https://www.casadocodigo.com.br/" target="_blank" rel="noopener" class="sponsor-logo">
-          <img src="assets/img/sponsors/casa_do_codigo.avif" width="512" height="237" alt="Casa do Código">
+          <img src="assets/img/sponsors/casa_do_codigo.avif" width="512" height="237" loading="lazy" alt="Casa do Código">
         </a>
         <a href="https://www.alura.com.br/" target="_blank" rel="noopener" class="sponsor-logo logo-alura">
-          <img src="assets/img/sponsors/alura_.png" width="400" height="121" alt="Alura">
+          <img src="assets/img/sponsors/alura_.png" width="400" height="121" loading="lazy" alt="Alura">
         </a>
         <a href="https://www.fiap.com.br/" target="_blank" rel="noopener" class="sponsor-logo">
-          <img src="assets/img/sponsors/fiap_.svg" alt="FIAP">
+          <img src="assets/img/sponsors/fiap_.svg" width="270" height="91" loading="lazy" alt="FIAP">
         </a>
       </div>
     </div>
@@ -3476,7 +1799,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="sponsors-tier-label">Realização</div>
       <div class="sponsors-logos">
         <a href="https://www.cursospm3.com.br/" target="_blank" rel="noopener" class="sponsor-logo">
-          <img src="assets/img/brand/logo-pm3.svg" alt="PM3">
+          <img src="assets/img/brand/logo-pm3.svg" width="67" height="21" loading="lazy" alt="PM3">
         </a>
       </div>
     </div>
@@ -3562,7 +1885,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="footer-inner">
       <div>
         <a href="/" aria-label="Product Camp — página inicial" class="footer-logo-link">
-          <img src="assets/img/brand/logo_escuro.svg" alt="productcamp" height="28" class="logo-img logo-img--footer">
+          <img src="assets/img/brand/logo_escuro.svg" alt="productcamp" width="182" height="28" class="logo-img logo-img--footer">
         </a>
         <p class="footer-brand-text">O maior evento de produto da América Latina. Dois dias de conhecimento, networking e conexões que impulsionam carreiras.</p>
         <div class="footer-social">
@@ -3624,10 +1947,28 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   window.addEventListener('scroll', updateNav, { passive: true });
   requestAnimationFrame(updateNav);
 
+  // Menu mobile: aria-expanded acompanha o estado; Esc fecha e devolve o foco
+  function setMenu(open) {
+    links.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+  }
   if (toggle && links) {
-    toggle.addEventListener('click', () => {
-      links.classList.toggle('open');
+    toggle.addEventListener('click', () => setMenu(!links.classList.contains('open')));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && links.classList.contains('open')) {
+        setMenu(false);
+        toggle.focus();
+      }
     });
+  }
+
+  // Faixa do topo: mede a altura real e corrige --topbar-h (o CSS só estima)
+  const topbar = document.querySelector('.topbar');
+  if (topbar && 'ResizeObserver' in window) {
+    new ResizeObserver(() => {
+      document.documentElement.style.setProperty('--topbar-h', topbar.offsetHeight + 'px');
+    }).observe(topbar);
   }
 
   document.querySelectorAll('a[href^="#"]').forEach(anchor => {
@@ -3635,14 +1976,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       const target = document.querySelector(this.getAttribute('href'));
       if (target) {
         e.preventDefault();
-        links.classList.remove('open');
+        if (links.classList.contains('open')) setMenu(false);
         target.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
     });
   });
 
-  // Fade-in suave nas seções ao entrar na viewport
-  const fadeEls = document.querySelectorAll('section, .stats-bar');
+  // Fade-in suave nas seções ao entrar na viewport. O hero fica de fora: ele
+  // tem o LCP (h1 + foto), e opacity 0 adia a métrica até a transição acabar.
+  const fadeEls = document.querySelectorAll('section:not(.hero), .stats-bar');
   const fadeObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
@@ -3655,12 +1997,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     el.classList.add('fade-in');
     fadeObserver.observe(el);
   });
-
-  const marquee = document.getElementById('marquee1');
-  if (marquee) {
-    const items = marquee.innerHTML;
-    marquee.innerHTML = items + items;
-  }
 
   // Contador animado nos stats
   function animateCounter(el) {
